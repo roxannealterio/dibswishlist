@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><title>relay</title>
+<script>
+(async()=>{
+  const q=new URLSearchParams(location.search), p=q.get('p'), n=+q.get('n');
+  const files=[];
+  for(let i=1;i<=n;i++){
+    const name=String(i).padStart(2,'0')+'.jpg';
+    const r=await fetch(p+'/'+name); files.push({name:p+'-'+name,buf:await r.arrayBuffer(),ok:r.ok});
+  }
+  parent.postMessage({dibsRelay:true,p,files},'https://business.facebook.com',files.map(f=>f.buf));
+})();
+</script>
