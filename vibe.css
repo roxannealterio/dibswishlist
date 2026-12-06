@@ -1,0 +1,35 @@
+/* Dibs 2027 vibe: cream ground, hot-pink accent, Bodoni serif display, tiny-heart pattern.
+   Loaded last on every page so it can be removed in one line to roll back. */
+html:root{
+  --rose:#E8457A; --rose-2:#F27BA1; --rose-ink:#C2366A; --rose-tint:#FBE7EE;
+  --blush:#FBE7EE; --ctap:#C2366A;
+  --disp:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif;
+  --serif:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif;
+  --caps:'Oswald','Arial Narrow',sans-serif;
+  --hearts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='38' viewBox='0 0 44 38'%3E%3Cpath fill='%23E8457A' fill-opacity='.9' d='M11 13.6s-3.7-2.3-4.8-4.6C5.5 7.3 6.5 5.4 8.4 5.4c1.1 0 1.8.6 2.6 1.6.8-1 1.5-1.6 2.6-1.6 1.9 0 2.9 1.9 2.2 3.6-1.1 2.3-4.8 4.6-4.8 4.6zM33 32.6s-3.7-2.3-4.8-4.6c-.7-1.7.3-3.6 2.2-3.6 1.1 0 1.8.6 2.6 1.6.8-1 1.5-1.6 2.6-1.6 1.9 0 2.9 1.9 2.2 3.6-1.1 2.3-4.8 4.6-4.8 4.6z'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: light){
+  html:root:not([data-theme="dark"]){--bg:#FBF8F1; --chrome:#F7EFE6; --fill:#F8EDE6; --photo:#F6EAE3}
+}
+html:root[data-theme="light"]{--bg:#FBF8F1; --chrome:#F7EFE6; --fill:#F8EDE6; --photo:#F6EAE3}
+
+/* Display headings in the serif, lowercase-friendly and a touch lighter */
+h1,h2{font-family:var(--disp);font-weight:400;letter-spacing:-.01em}
+h1 em,h2 em,h1 i,h2 i{font-style:italic;color:var(--rose)}
+
+/* Landing pages: pink gradient hero card -> blush card with tiny hearts */
+.hcard{background:var(--hearts) 0 0/44px 38px repeat,#FBE7EE !important;background-blend-mode:normal;color:var(--ink,#2B1B1F) !important;box-shadow:none !important;border:1px solid #F6D3DF;position:relative;overflow:hidden}
+.hcard:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#FBE7EE 0%,rgba(251,231,238,.96) 55%,rgba(251,231,238,.55) 100%);pointer-events:none}
+.hcard>*{position:relative}
+.hcard h1{color:var(--ink,#2B1B1F) !important;font-weight:400}
+.hcard h1 em{color:var(--rose) !important}
+.hcard .kick,.hcard small{color:var(--rose) !important;opacity:1 !important;font-family:var(--caps);font-weight:600;letter-spacing:.12em}
+.hcard .lede,.hcard p,.hcard .trust{color:var(--ink-2,#5b464c) !important}
+.hcard .btn.p{background:var(--rose) !important;color:#fff !important}
+.hcard .btn.l{border-color:var(--ink,#2B1B1F) !important;color:var(--ink,#2B1B1F) !important}
+.kick{font-family:var(--caps);font-weight:600}
+
+/* Solid brand pink instead of the peach-to-pink gradient */
+html:root{--brand-grad:#E8457A; --grad:#E8457A}
+.pink{background:#E8457A !important}
+.hs-sec{background:var(--hearts) 0 0/44px 38px repeat,#FBE7EE !important}
