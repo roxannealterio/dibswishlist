@@ -33,3 +33,8 @@ h1 em,h2 em,h1 i,h2 i{font-style:italic;color:var(--rose)}
 html:root{--brand-grad:#E8457A; --grad:#E8457A}
 .pink{background:#E8457A !important}
 .hs-sec{background:var(--hearts) 0 0/44px 38px repeat,#FBE7EE !important}
+
+/* App screens: welcome, splash and new-list button in the 2027 pinks (no peach) */
+.wel2{background:linear-gradient(180deg,#FBE7EE 0%,#F27BA1 20%,#C2366A 42%,#3A1A27 68%,#170F13 100%)!important}
+.splash{background:#E8457A!important}
+.newl{background:#E8457A!important}
