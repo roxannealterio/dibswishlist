@@ -1,0 +1,47 @@
+{
+ "last-minute": {
+  "name": "Dibs · Campaign · Last-minute gifts",
+  "subject": "Still shopping? Last-minute gifts they’ll actually use 🎁",
+  "preview": "Tech, beauty and the easy wins. Send your list so nobody doubles up."
+ },
+ "new-year-list": {
+  "name": "Dibs · Campaign · 2027 wishlist",
+  "subject": "Start your 2027 wishlist tonight 🥂",
+  "preview": "New year, new list. Save it now and we’ll watch the prices all year."
+ },
+ "january-sales": {
+  "name": "Dibs · Campaign · January sales",
+  "subject": "The January sales are on. Check your list",
+  "preview": "Save it now, buy it cheaper. Dibs tells you when it drops."
+ },
+ "summer-outfits": {
+  "name": "Dibs · Campaign · Summer outfits",
+  "subject": "Summer outfit inspo (save the pieces) ☀️",
+  "preview": "Beach, brunch or dinner. Save the pieces and we’ll watch the prices."
+ },
+ "back-to-uni": {
+  "name": "Dibs · Campaign · Back to uni",
+  "subject": "Back to uni wishlist 📚",
+  "preview": "New semester, new list. Save it now and we’ll tell you when prices drop."
+ },
+ "dog-mum": {
+  "name": "Dibs · Campaign · Dog mum wishlist",
+  "subject": "For the dog mums 🐾",
+  "preview": "Walk kits, toys and treats. Make your dog a wishlist too."
+ },
+ "valentines-him": {
+  "name": "Dibs · Campaign · Valentine’s gifts for him",
+  "subject": "Valentine’s gifts for him 💌",
+  "preview": "Ideas he’ll actually use, or make him a list so there’s no guessing."
+ },
+ "autumn": {
+  "name": "Dibs · Campaign · Autumn wishlist",
+  "subject": "Hello autumn 🍂 start your list",
+  "preview": "Trench season is back. Save the pieces and we’ll watch the prices."
+ },
+ "easter": {
+  "name": "Dibs · Campaign · Easter long weekend",
+  "subject": "Easter long weekend plans? 🐣",
+  "preview": "Outfits, packing lists and a little treat for yourself."
+ }
+}
