@@ -1,4 +1,4 @@
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=block"><meta name="claude:viewport-fit-sides" content="cover">
 
 <title>Dibs Wishlist: Wishlist App, Price Alerts &amp; Gift Registry</title>
 <meta name="description" content="The free wishlist app for Australia. Save from any store, get price drop alerts and share birthday, Christmas and Secret Santa lists.">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=block"><style>
+<style>
 /* Layout: phone-width app column; light blush ground, white cards, rose brand accent, deep plum ink. Product photography carries the colour. */
 :root{
   --chrome:#F1E4E0; --bg:#FBF6F4; --surface:#FFFFFF; --fill:#F5EAE7; --fill-2:#ECDCD7; --photo:#F3E3DF;
@@ -3982,100 +3982,7 @@ setTimeout(()=>{if(!gwOn()||IN_APP||typeof MODE==='undefined'||MODE!=='web')retu
  const pics=['fitness','airwrap','dress'].map((n,i)=>`<span style="aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 14px rgba(42,26,34,.12);transform:rotate(${[-3,2,-1.5][i]}deg)"><img src="/img/giveaway/${n}.jpg" alt="" style="width:100%;height:100%;display:block;object-fit:${n==='airwrap'?'contain':'cover'};object-position:top"></span>`).join('');
  const m=document.createElement('div');m.id='gw-modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Christmas Wishlist Giveaway');
  m.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(30,17,22,.55);animation:gwfade .25s ease';
- m.innerHTML=`<style>@keyframes gwfade{from{opacity:0}}@keyframes gwpop{from{opacity:0;transform:translateY(16px) scale(.96)}}@media (prefers-reduced-motion:reduce){#gw-modal,#gw-modal>div{animation:none!important}}
-/* ===== Dibs 2027: Pinterest-style, minimal ("pin" layer, loads last) ===== */
-:root{--pin-bg:#FBF8F1;--pin-ink:#2B1B1F;--pin-mute:#7A666C;--pin-pink:#E8457A;--pin-r:18px}
-html,body,.app,#view{background:var(--pin-bg)!important}
-
-/* Headings: soft serif, like the Instagram posts */
-:root .sec2 h2,:root .web-title,:root .lhead h1,:root #view h1:not(.wh-logo){font-family:'Bodoni Moda',Georgia,serif!important;font-weight:400!important;letter-spacing:-.2px}
-:root .sec2 h2{font-size:25px!important;text-transform:lowercase}
-:root .web-title{font-size:30px!important;text-transform:lowercase}
-
-/* Chips become quiet text tabs */
-:root :is(.tfor,.chips2) .chip2{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--pin-mute)!important;padding:6px 1px!important;margin-right:14px;border-radius:0!important;font-weight:500;min-height:36px}
-:root :is(.tfor,.chips2) .chip2.on{color:var(--pin-ink)!important;box-shadow:inset 0 -2px 0 var(--pin-ink)!important}
-
-/* Every product tile is a pin: photo with rounded corners, no card around it */
-:root :is(.item,.pin,.wl2){background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
-:root .item .ph{border-radius:var(--pin-r)!important;background:#fff!important;overflow:hidden}
-:root .item .im{padding:8px 4px 0!important;gap:1px}
-:root .item .st{font-size:10px;letter-spacing:1.2px;color:var(--pin-mute)}
-:root .item .n{font-size:13px;font-weight:500;line-height:1.3}
-:root .item .pr{font-size:12.5px;font-weight:500;color:var(--pin-ink)}
-
-/* Lists and boards: two-column masonry, photos at their own height */
-:root #view .grid{display:block!important;columns:2;column-gap:10px}
-:root #view .grid>.item{break-inside:avoid;display:flex;margin:0 0 18px;width:auto}
-:root #view .grid .item .ph{aspect-ratio:auto!important;height:auto!important}
-:root #view .grid .item .ph img{position:static!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block}
-:root #view .grid .item .ph .mono{display:flex;aspect-ratio:3/4}
-
-/* Inspo pins: alternate tall and square, rounded */
-:root .inspo2 .pin img{border-radius:var(--pin-r)!important;background:#fff!important}
-:root .inspo2 .icol:nth-child(1) .pin:nth-child(odd) img,:root .inspo2 .icol:nth-child(2) .pin:nth-child(even) img{aspect-ratio:3/4!important}
-
-/* Trending rail: bigger, softer pins */
-:root .trail .item{flex:0 0 150px!important}
-:root .trail .item .ph{aspect-ratio:3/4!important}
-
-/* Wishlists look like Pinterest boards: one big photo + two small */
-:root .wl2 .col4{display:grid!important;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;border-radius:16px!important;overflow:hidden;background:#fff}
-:root .wl2 .col4 img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
-:root .wl2 .col4 img:first-child{grid-row:1/3}
-:root .wl2 b{font-family:'Bodoni Moda',Georgia,serif;font-weight:400!important;font-size:17px!important;margin-top:7px}
-:root .wl2 b svg{display:none}
-:root .wl2 small{color:var(--pin-mute)}
-:root .newl{background:transparent!important;border:1.5px dashed #E3D8D4!important;border-radius:16px!important;box-shadow:none!important}
-
-/* Store tiles and banners: flatter */
-:root .stile{background:#fff!important;box-shadow:none!important;border:0!important;border-radius:16px!important}
-:root .banner2{border-radius:20px!important;box-shadow:none!important}
-
-/* Forms and cards: flat cream */
-:root :is(.mailcard,.hcard,.card,.group){box-shadow:none!important;border:1px solid #EFE6E1!important;background:#fff!important;border-radius:20px!important}
-:root .btn2.line{background:transparent!important;border:1px solid #E3D8D4!important;box-shadow:none!important}
-
-/* Tab bar: translucent cream, hairline */
-:root .tabbar{background:rgba(251,248,241,.94)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none!important;border-top:1px solid #EFE6E1!important}
-
-/* A little heart pattern at the very bottom of each screen */
-:root #view::after{content:"";display:block;height:96px;margin-top:0;opacity:.5;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='38' viewBox='0 0 44 38'%3E%3Cpath fill='%23F2B8CB' d='M11 15.5s-5-3.2-5-7a2.8 2.8 0 015-1.8A2.8 2.8 0 0116 8.5c0 3.8-5 7-5 7zM33 34.5s-5-3.2-5-7a2.8 2.8 0 015-1.8 2.8 2.8 0 015 1.8c0 3.8-5 7-5 7z'/%3E%3C/svg%3E");
- -webkit-mask-image:linear-gradient(to bottom,transparent,#000 60%);mask-image:linear-gradient(to bottom,transparent,#000 60%)}
-:root :is(.webh,.topbar,.apphead,.lhead-bar,#view>.bar){background:rgba(251,248,241,.94)!important;box-shadow:none!important}
-
-/* Top bar: quiet. The sign-up pill becomes a pink text link */
-:root .webh .wh-auth.pink{background:transparent!important;color:var(--pin-pink)!important;box-shadow:none!important;padding:0 4px!important;font-weight:600}
-:root .webh .wh-auth{font-size:14px!important}
-
-/* Giveaway bar: floating white pop-up card at the bottom */
-:root .appban{position:fixed!important;background:#fff!important;color:var(--pin-ink)!important;border:1px solid #F3E6EA!important;box-shadow:0 14px 40px rgba(43,27,31,.18)!important;border-radius:20px!important}
-:root .appban b{color:var(--pin-ink)!important}
-:root .appban .x{color:var(--pin-mute)!important}
-
-/* Board (list) screen: centred, big serif title, like the mockup */
-:root .lhead{text-align:center}
-:root .lhead>div:first-child{justify-content:center}
-:root .lhead h1{font-size:40px!important;line-height:1.05;margin-top:12px!important}
-:root .lhead .lmeta{justify-content:center;color:var(--pin-mute)}
-:root .lhead .grid{text-align:left}
-:root .pinbar{display:flex;justify-content:center;gap:8px;margin:14px 0 2px}
-:root .pinbar button{height:34px;padding:0 14px;border-radius:17px;border:1px solid #E3D8D4;background:transparent;color:var(--pin-ink);font:600 12.5px Inter,system-ui,sans-serif}
-:root .pinbar button.on{background:var(--pin-ink);border-color:var(--pin-ink);color:#fff}
-:root .grid.drops-only>.item:not(.pin-drop){display:none!important}
-
-/* Home: the Inspo masonry becomes the main "for you" feed near the top */
-:root .pin-foryou h2{font-size:28px!important}
-
-:root .wfoot2{padding-bottom:8px!important;margin-top:28px!important}
-:root #view{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
-:root body:has(#tabbar:not([hidden])) #view{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
-
-/* Banner headline in the same serif as the posts */
-:root .b2-in b{font-family:'Bodoni Moda',Georgia,serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.3px!important;font-size:30px!important;line-height:1.02!important}
-:root .b2-in em{text-transform:none!important;letter-spacing:.02em!important;font-weight:500!important}
-</style>
+ m.innerHTML=`<style>@keyframes gwfade{from{opacity:0}}@keyframes gwpop{from{opacity:0;transform:translateY(16px) scale(.96)}}@media (prefers-reduced-motion:reduce){#gw-modal,#gw-modal>div{animation:none!important}}</style>
  <div style="position:relative;width:100%;max-width:420px;max-height:calc(100vh - 40px);overflow:auto;background:#fbe9ee;border-radius:28px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(30,17,22,.35);animation:gwpop .3s cubic-bezier(.2,.9,.3,1.2)">
  <button type="button" data-gw="close" aria-label="Close" style="position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:999px;border:0;background:#fff;color:#2a1a22;font-size:22px;line-height:1;cursor:pointer">×</button>
  <p style="margin:6px 0 0;font-weight:800;color:#d23a6a;letter-spacing:.12em;font-size:12px">CHRISTMAS WISHLIST GIVEAWAY</p>
@@ -4197,7 +4104,100 @@ if(S.onboarded&&S.notif.sale&&savedIds().size&&Date.now()-S.lastCheck>6*3600e3)s
 try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
 
 </script>
-<script>/* Dibs 2027 Pinterest layer: "for you" feed first on home, and board filters. Pure DOM, runs after each render. */
+
+<style>/* ===== Dibs 2027: Pinterest-style, minimal ("pin" layer, loads last) ===== */
+:root{--pin-bg:#FBF8F1;--pin-ink:#2B1B1F;--pin-mute:#7A666C;--pin-pink:#E8457A;--pin-r:18px}
+html,body,.app,#view{background:var(--pin-bg)!important}
+
+/* Headings: soft serif, like the Instagram posts */
+:root .sec2 h2,:root .web-title,:root .lhead h1,:root #view h1:not(.wh-logo){font-family:'Bodoni Moda',Georgia,serif!important;font-weight:400!important;letter-spacing:-.2px}
+:root .sec2 h2{font-size:25px!important;text-transform:lowercase}
+:root .web-title{font-size:30px!important;text-transform:lowercase}
+
+/* Chips become quiet text tabs */
+:root :is(.tfor,.chips2) .chip2{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--pin-mute)!important;padding:6px 1px!important;margin-right:14px;border-radius:0!important;font-weight:500;min-height:36px}
+:root :is(.tfor,.chips2) .chip2.on{color:var(--pin-ink)!important;box-shadow:inset 0 -2px 0 var(--pin-ink)!important}
+
+/* Every product tile is a pin: photo with rounded corners, no card around it */
+:root :is(.item,.pin,.wl2){background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+:root .item .ph{border-radius:var(--pin-r)!important;background:#fff!important;overflow:hidden}
+:root .item .im{padding:8px 4px 0!important;gap:1px}
+:root .item .st{font-size:10px;letter-spacing:1.2px;color:var(--pin-mute)}
+:root .item .n{font-size:13px;font-weight:500;line-height:1.3}
+:root .item .pr{font-size:12.5px;font-weight:500;color:var(--pin-ink)}
+
+/* Lists and boards: two-column masonry, photos at their own height */
+:root #view .grid{display:block!important;columns:2;column-gap:10px}
+:root #view .grid>.item{break-inside:avoid;display:flex;margin:0 0 18px;width:auto}
+:root #view .grid .item .ph{aspect-ratio:auto!important;height:auto!important}
+:root #view .grid .item .ph img{position:static!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block}
+:root #view .grid .item .ph .mono{display:flex;aspect-ratio:3/4}
+
+/* Inspo pins: alternate tall and square, rounded */
+:root .inspo2 .pin img{border-radius:var(--pin-r)!important;background:#fff!important}
+:root .inspo2 .icol:nth-child(1) .pin:nth-child(odd) img,:root .inspo2 .icol:nth-child(2) .pin:nth-child(even) img{aspect-ratio:3/4!important}
+
+/* Trending rail: bigger, softer pins */
+:root .trail .item{flex:0 0 150px!important}
+:root .trail .item .ph{aspect-ratio:3/4!important}
+
+/* Wishlists look like Pinterest boards: one big photo + two small */
+:root .wl2 .col4{display:grid!important;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;border-radius:16px!important;overflow:hidden;background:#fff}
+:root .wl2 .col4 img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
+:root .wl2 .col4 img:first-child{grid-row:1/3}
+:root .wl2 b{font-family:'Bodoni Moda',Georgia,serif;font-weight:400!important;font-size:17px!important;margin-top:7px}
+:root .wl2 b svg{display:none}
+:root .wl2 small{color:var(--pin-mute)}
+:root .newl{background:transparent!important;border:1.5px dashed #E3D8D4!important;border-radius:16px!important;box-shadow:none!important}
+
+/* Store tiles and banners: flatter */
+:root .stile{background:#fff!important;box-shadow:none!important;border:0!important;border-radius:16px!important}
+:root .banner2{border-radius:20px!important;box-shadow:none!important}
+
+/* Forms and cards: flat cream */
+:root :is(.mailcard,.hcard,.card,.group){box-shadow:none!important;border:1px solid #EFE6E1!important;background:#fff!important;border-radius:20px!important}
+:root .btn2.line{background:transparent!important;border:1px solid #E3D8D4!important;box-shadow:none!important}
+
+/* Tab bar: translucent cream, hairline */
+:root .tabbar{background:rgba(251,248,241,.94)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none!important;border-top:1px solid #EFE6E1!important}
+
+/* A little heart pattern at the very bottom of each screen */
+:root #view::after{content:"";display:block;height:96px;margin-top:0;opacity:.5;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='38' viewBox='0 0 44 38'%3E%3Cpath fill='%23F2B8CB' d='M11 15.5s-5-3.2-5-7a2.8 2.8 0 015-1.8A2.8 2.8 0 0116 8.5c0 3.8-5 7-5 7zM33 34.5s-5-3.2-5-7a2.8 2.8 0 015-1.8 2.8 2.8 0 015 1.8c0 3.8-5 7-5 7z'/%3E%3C/svg%3E");
+ -webkit-mask-image:linear-gradient(to bottom,transparent,#000 60%);mask-image:linear-gradient(to bottom,transparent,#000 60%)}
+:root :is(.webh,.topbar,.apphead,.lhead-bar,#view>.bar){background:rgba(251,248,241,.94)!important;box-shadow:none!important}
+
+/* Top bar: quiet. The sign-up pill becomes a pink text link */
+:root .webh .wh-auth.pink{background:transparent!important;color:var(--pin-pink)!important;box-shadow:none!important;padding:0 4px!important;font-weight:600}
+:root .webh .wh-auth{font-size:14px!important}
+
+/* Giveaway bar: floating white pop-up card at the bottom */
+:root .appban{position:fixed!important;background:#fff!important;color:var(--pin-ink)!important;border:1px solid #F3E6EA!important;box-shadow:0 14px 40px rgba(43,27,31,.18)!important;border-radius:20px!important}
+:root .appban b{color:var(--pin-ink)!important}
+:root .appban .x{color:var(--pin-mute)!important}
+
+/* Board (list) screen: centred, big serif title, like the mockup */
+:root .lhead{text-align:center}
+:root .lhead>div:first-child{justify-content:center}
+:root .lhead h1{font-size:40px!important;line-height:1.05;margin-top:12px!important}
+:root .lhead .lmeta{justify-content:center;color:var(--pin-mute)}
+:root .lhead .grid{text-align:left}
+:root .pinbar{display:flex;justify-content:center;gap:8px;margin:14px 0 2px}
+:root .pinbar button{height:34px;padding:0 14px;border-radius:17px;border:1px solid #E3D8D4;background:transparent;color:var(--pin-ink);font:600 12.5px Inter,system-ui,sans-serif}
+:root .pinbar button.on{background:var(--pin-ink);border-color:var(--pin-ink);color:#fff}
+:root .grid.drops-only>.item:not(.pin-drop){display:none!important}
+
+/* Home: the Inspo masonry becomes the main "for you" feed near the top */
+:root .pin-foryou h2{font-size:28px!important}
+
+:root .wfoot2{padding-bottom:8px!important;margin-top:28px!important}
+:root #view{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+:root body:has(#tabbar:not([hidden])) #view{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+
+/* Banner headline in the same serif as the posts */
+:root .b2-in b{font-family:'Bodoni Moda',Georgia,serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.3px!important;font-size:30px!important;line-height:1.02!important}
+:root .b2-in em{text-transform:none!important;letter-spacing:.02em!important;font-weight:500!important}
+</style><script>/* Dibs 2027 Pinterest layer: "for you" feed first on home, and board filters. Pure DOM, runs after each render. */
 (function(){
   function home(v){
     var ins=v.querySelector('.inspo2');if(!ins||v.querySelector('.pin-foryou'))return;
