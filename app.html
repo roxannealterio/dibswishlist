@@ -1573,6 +1573,28 @@ html,body,.app,#view{background:var(--pin-bg)!important}
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='38' viewBox='0 0 44 38'%3E%3Cpath fill='%23F2B8CB' d='M11 15.5s-5-3.2-5-7a2.8 2.8 0 015-1.8A2.8 2.8 0 0116 8.5c0 3.8-5 7-5 7zM33 34.5s-5-3.2-5-7a2.8 2.8 0 015-1.8 2.8 2.8 0 015 1.8c0 3.8-5 7-5 7z'/%3E%3C/svg%3E");
  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 60%);mask-image:linear-gradient(to bottom,transparent,#000 60%)}
 :root :is(.webh,.topbar,.apphead,.lhead-bar,#view>.bar){background:rgba(251,248,241,.94)!important;box-shadow:none!important}
+
+/* Top bar: quiet. The sign-up pill becomes a pink text link */
+:root .webh .wh-auth.pink{background:transparent!important;color:var(--pin-pink)!important;box-shadow:none!important;padding:0 4px!important;font-weight:600}
+:root .webh .wh-auth{font-size:14px!important}
+
+/* Giveaway bar sits in the page instead of floating over the photos */
+:root .appban{position:static!important;transform:none!important;width:auto!important;margin:8px 16px 24px!important;background:#fff!important;color:var(--pin-ink)!important;border:1px solid #EFE6E1!important;box-shadow:none!important;border-radius:18px!important;animation:none!important}
+:root .appban b{color:var(--pin-ink)!important}
+
+/* Board (list) screen: centred, big serif title, like the mockup */
+:root .lhead{text-align:center}
+:root .lhead>div:first-child{justify-content:center}
+:root .lhead h1{font-size:40px!important;line-height:1.05;margin-top:12px!important}
+:root .lhead .lmeta{justify-content:center;color:var(--pin-mute)}
+:root .lhead .grid{text-align:left}
+:root .pinbar{display:flex;justify-content:center;gap:8px;margin:14px 0 2px}
+:root .pinbar button{height:34px;padding:0 14px;border-radius:17px;border:1px solid #E3D8D4;background:transparent;color:var(--pin-ink);font:600 12.5px Inter,system-ui,sans-serif}
+:root .pinbar button.on{background:var(--pin-ink);border-color:var(--pin-ink);color:#fff}
+:root .grid.drops-only>.item:not(.pin-drop){display:none!important}
+
+/* Home: the Inspo masonry becomes the main "for you" feed near the top */
+:root .pin-foryou h2{font-size:28px!important}
 </style>
 <link rel="stylesheet" href="/vibe.css">
 </head>
@@ -4174,5 +4196,35 @@ if(S.onboarded&&S.notif.sale&&savedIds().size&&Date.now()-S.lastCheck>6*3600e3)s
 try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
 
 </script>
-</body>
+<script id="pinjs">/* Dibs 2027 Pinterest layer: "for you" feed first on home, and board filters. Pure DOM, runs after each render. */
+(function(){
+  function home(v){
+    var ins=v.querySelector('.inspo2');if(!ins||v.querySelector('.pin-foryou'))return;
+    var sec=ins.closest('section');var chips=sec&&sec.previousElementSibling;var head=chips&&chips.previousElementSibling;
+    var anchor=v.querySelector('#bdots')||v.querySelector('.web-title');
+    if(!sec||!chips||!head||!anchor||!head.querySelector('h2'))return;
+    
+    var h=head.querySelector('h2');h.textContent='for you';head.classList.add('pin-foryou');
+    var small=head.querySelector('.small');if(small)small.textContent='tap to save';
+    anchor.after(head,chips,sec);
+  }
+  function board(v){
+    var g=v.querySelector('.lhead .grid');if(!g||g.dataset.pinBar||g.previousElementSibling&&g.previousElementSibling.className==='pinbar')return;
+    var items=[].slice.call(g.querySelectorAll(':scope>.item'));if(items.length<4)return;
+    var drops=items.filter(function(it){return /drop|was\s|↓|off\b/i.test((it.querySelector('.pr')||{}).textContent||'')||it.querySelector('.drop,.was,.cmp-tag')});
+    g.dataset.pinBar='1';if(!drops.length)return;
+    drops.forEach(function(it){it.classList.add('pin-drop')});
+    var bar=document.createElement('div');bar.className='pinbar';
+    bar.innerHTML='<button type="button" class="on">all</button><button type="button">price drops</button>';
+    var b=bar.querySelectorAll('button');
+    b[0].onclick=function(){g.classList.remove('drops-only');b[0].classList.add('on');b[1].classList.remove('on')};
+    b[1].onclick=function(){g.classList.add('drops-only');b[1].classList.add('on');b[0].classList.remove('on')};
+    g.before(bar);
+  }
+  function run(){var v=document.getElementById('view');if(!v)return;try{home(v);board(v)}catch(e){}}
+  var t;function soon(){clearTimeout(t);t=setTimeout(run,60)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();new MutationObserver(soon).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})});
+  else{run();new MutationObserver(soon).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})}
+})();
+</script></body>
 </html>
