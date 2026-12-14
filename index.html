@@ -4080,18 +4080,18 @@ function gwEsc(e){if(e.key==='Escape')gwModalClose()}
 setTimeout(()=>{if(!gwOn()||IN_APP||typeof MODE==='undefined'||MODE!=='web')return;if(['welcome','login','signup','onboard'].includes(route.n))return;
  let entered=false;try{entered=!!localStorage.getItem('dibs-gw-ref')}catch(e){}if(entered||(S.gwPopAt&&Date.now()-S.gwPopAt<3*864e5))return;
  S.gwPopAt=Date.now();persist();
- const pics=['fitness','airwrap','dress'].map((n,i)=>`<span style="aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 14px rgba(42,26,34,.12);transform:rotate(${[-3,2,-1.5][i]}deg)"><img src="/img/giveaway/${n}.jpg" alt="" style="width:100%;height:100%;display:block;object-fit:${n==='airwrap'?'contain':'cover'};object-position:top"></span>`).join('');
+ const pics=['fitness','airwrap','dress'].map((n,i)=>`<span style="aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#fff"><img src="/img/giveaway/${n}.jpg" alt="" style="width:100%;height:100%;display:block;object-fit:${n==='airwrap'?'contain':'cover'};object-position:top"></span>`).join('');
  const m=document.createElement('div');m.id='gw-modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Christmas Wishlist Giveaway');
  m.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(30,17,22,.55);animation:gwfade .25s ease';
  m.innerHTML=`<style>@keyframes gwfade{from{opacity:0}}@keyframes gwpop{from{opacity:0;transform:translateY(16px) scale(.96)}}@media (prefers-reduced-motion:reduce){#gw-modal,#gw-modal>div{animation:none!important}}</style>
- <div style="position:relative;width:100%;max-width:420px;max-height:calc(100vh - 40px);overflow:auto;background:#fbe9ee;border-radius:28px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(30,17,22,.35);animation:gwpop .3s cubic-bezier(.2,.9,.3,1.2)">
- <button type="button" data-gw="close" aria-label="Close" style="position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:999px;border:0;background:#fff;color:#2a1a22;font-size:22px;line-height:1;cursor:pointer">×</button>
- <p style="margin:6px 0 0;font-weight:800;color:#d23a6a;letter-spacing:.12em;font-size:12px">CHRISTMAS WISHLIST GIVEAWAY</p>
- <h2 style="margin:8px 0 14px;font-size:34px;line-height:1;letter-spacing:-.03em;font-weight:900;color:#2a1a22">We’ll buy your Christmas wishlist.</h2>
- <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 4px 16px" aria-hidden="true">${pics}</div>
- <div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px"><span style="background:#d23a6a;color:#fff;border-radius:16px;padding:8px 12px;font-weight:900;font-size:18px;white-space:nowrap">Up to $500</span><span style="background:#fff;border:2px solid #2a1a22;color:#2a1a22;border-radius:16px;padding:7px 10px;font-weight:800;font-size:14px;display:flex;align-items:center;white-space:nowrap">+ 5 × $50 gift cards</span></div>
- <button type="button" data-act="gw-open" data-v="popup" style="width:100%;min-height:52px;border:0;border-radius:999px;background:#d23a6a;color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer">Enter the giveaway</button>
- <p style="margin:12px 0 0;font-size:12.5px;color:#6f5a64">${esc(gwLeft())} · 18+, Australia only · Drawn 21 December</p></div>`;
+ <div style="position:relative;width:100%;max-width:420px;max-height:calc(100vh - 40px);overflow:auto;background:#FBF8F1;border-radius:28px;padding:30px 20px 18px;text-align:center;box-shadow:0 24px 60px rgba(30,17,22,.35);animation:gwpop .3s cubic-bezier(.2,.9,.3,1.2)">
+ <button type="button" data-gw="close" aria-label="Close" style="position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:#9b8a8f;font-size:26px;line-height:1;cursor:pointer">×</button>
+ <p style="margin:0;font-weight:600;color:#E8457A;letter-spacing:.18em;font-size:11px">CHRISTMAS GIVEAWAY</p>
+ <h2 style="margin:10px 0 18px;font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.05;letter-spacing:-.01em;font-weight:400;color:#2B1B1F">we’ll buy your<br><i style="color:#E8457A">christmas wishlist</i></h2>
+ <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 16px" aria-hidden="true">${pics}</div>
+ <p style="margin:0 0 16px;font-size:15px;color:#2B1B1F">Win up to <b style="color:#E8457A">$500</b> of your list, plus five $50 gift cards</p>
+ <button type="button" data-act="gw-open" data-v="popup" style="width:100%;min-height:52px;border:0;border-radius:999px;background:#E8457A;color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer">Enter the giveaway</button>
+ <p style="margin:12px 0 0;font-size:12px;color:#9b8a8f">${esc(gwLeft())} · 18+, Australia only · Drawn 21 December</p></div>`;
  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-gw="close"]'))gwModalClose()});
  document.body.appendChild(m);document.addEventListener('keydown',gwEsc);setTimeout(()=>{const b=m.querySelector('[data-act="gw-open"]');b&&b.focus()},50)},1200);
 /* first slide of the home banner carousel while the giveaway is on */
