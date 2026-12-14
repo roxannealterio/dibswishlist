@@ -1600,6 +1600,10 @@ html,body,.app,#view{background:var(--pin-bg)!important}
 :root .wfoot2{padding-bottom:8px!important;margin-top:28px!important}
 :root #view{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
 :root body:has(#tabbar:not([hidden])) #view{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+
+/* Banner headline in the same serif as the posts */
+:root .b2-in b{font-family:'Bodoni Moda',Georgia,serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.3px!important;font-size:30px!important;line-height:1.02!important}
+:root .b2-in em{text-transform:none!important;letter-spacing:.02em!important;font-weight:500!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=swap"><link rel="stylesheet" href="/vibe.css">
 </head>
@@ -3909,15 +3913,15 @@ function inspoItems(){const seen=new Set(),out=[];const add=(x)=>{const k=(x.url
  out.sort((a,b)=>(b.w||0)-(a.w||0));
  (typeof PUB!=='undefined'?PUB:[]).forEach((l,li)=>(l.items||[]).forEach((x,ii)=>{const f=fat(x);add({src:'pub',li,ii,url:f.url,image:f.image,brand:f.store||'',name:f.title,price:f.price,was:f.was,currency:f.currency,store:f.store,cat:'outfits',by:l.handle})}));
  return out}
-function inspoBoard(max){const all=inspoItems();if(all.length<6)return '';const c=UI.inspo||'all';const list=all.filter(x=>c==='all'||x.cat===c);const shown=list.slice(0,max+(UI.inspoMore||0)*24);const nc=innerWidth>=1000?4:innerWidth>=640?3:2;const cols=Array.from({length:nc},()=>[]);const hs=new Array(nc).fill(0);shown.forEach((x,n)=>{const tall=(n%3)!==1;const k=hs.indexOf(Math.min(...hs));hs[k]+=tall?1.25:1;cols[k].push([x,tall])});
+function inspoBoard(max){const all=inspoItems();if(all.length<6)return '';const c=UI.inspo||'all';const list=all.filter(x=>c==='all'||x.cat===c||(c==='gifts'&&/^(jewellery|beauty|tech|home)$/.test(x.cat)));const shown=list.slice(0,max+(UI.inspoMore||0)*24);const nc=innerWidth>=1000?4:innerWidth>=640?3:2;const cols=Array.from({length:nc},()=>[]);const hs=new Array(nc).fill(0);shown.forEach((x,n)=>{const tall=(n%3)!==1;const k=hs.indexOf(Math.min(...hs));hs[k]+=tall?1.25:1;cols[k].push([x,tall])});
  return `<div class="g sec2"><h2>Inspo</h2><span class="small">Tap to save to your wishlist</span></div>
  <div class="tfor">${INSPO_CATS.map(([k,l])=>`<button class="chip2 ${c===k?'on':''}" data-act="inspo-cat" data-v="${k}">${l}</button>`).join('')}</div>
  <section class="g"><div class="inspo2">${cols.map(col=>`<div class="icol">${col.map(([x,tall])=>`<button class="pin${tall?' tall':''}" data-act="inspo-open" data-n="${all.indexOf(x)}" aria-label="${esc(x.name)}"><img src="${esc(typeof tThumb==='function'?tThumb(x.image).replace(/width=400/,'width=600'):x.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.pin')?.remove()"><span class="pin-t"><small>${esc(x.brand||x.store||'')}</small><b>${esc(x.name)}</b>${x.price!=null?`<em>${money(x.price,x.currency)}</em>`:''}</span></button>`).join('')}</div>`).join('')}</div>${shown.length?'':'<p class="small">Nothing here yet.</p>'}
  ${list.length>shown.length?`<button class="btn2 line" data-act="inspo-more" style="margin-top:14px">See more</button>`:''}</section>`}
 /* Discover: the board sits under the search and category chips */
-V.discover=(o=>()=>{const h=o();if(UI.q)return h;const b=inspoBoard(12);if(!b)return h;const k='<div class="g sec"><h2 class="h2">Stores</h2>';return h.includes(k)?h.replace(k,b+k):h+b})(V.discover);
+V.discover=(o=>()=>{const h=o();if(UI.q)return h;const b=inspoBoard(24);if(!b)return h;const k='<div class="g sec"><h2 class="h2">Stores</h2>';return h.includes(k)?h.replace(k,b+k):h+b})(V.discover);
 /* website home: a short board for visitors */
-V.home=(o=>()=>{const h=o();if(MODE!=='web')return h;const b=inspoBoard(8);if(!b)return h;const k='<div class="g sec2"><h2>Wishlist ideas</h2>';return h.includes(k)?h.replace(k,b+k):h+b})(V.home);
+V.home=(o=>()=>{const h=o();if(MODE!=='web')return h;const b=inspoBoard(20);if(!b)return h;const k='<div class="g sec2"><h2>Wishlist ideas</h2>';return h.includes(k)?h.replace(k,b+k):h+b})(V.home);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
  if(a==='inspo-cat'){e.stopImmediatePropagation();UI.inspo=t.dataset.v;UI.inspoMore=0;render(false)}
  else if(a==='inspo-more'){e.stopImmediatePropagation();UI.inspoMore=(UI.inspoMore||0)+1;render(false)}
@@ -4206,7 +4210,7 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
   function home(v){
     var ins=v.querySelector('.inspo2');if(!ins||v.querySelector('.pin-foryou'))return;
     var sec=ins.closest('section');var chips=sec&&sec.previousElementSibling;var head=chips&&chips.previousElementSibling;
-    var anchor=v.querySelector('#bdots')||v.querySelector('.web-title');
+    var anchor=v.querySelector('.trail')||v.querySelector('#bdots')||v.querySelector('.web-title');
     if(!sec||!chips||!head||!anchor||!head.querySelector('h2'))return;
     
     var h=head.querySelector('h2');h.textContent='for you';head.classList.add('pin-foryou');
