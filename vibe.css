@@ -32,3 +32,15 @@ html:root{--brand-grad:#E8457A; --grad:#E8457A}
 .wel2{background:linear-gradient(180deg,#FBE7EE 0%,#F27BA1 20%,#C2366A 42%,#3A1A27 68%,#170F13 100%)!important}
 .splash{background:#E8457A!important}
 .newl{background:#E8457A!important}
+
+/* 2027 Pinterest look on the landing pages too: quiet top bar, serif headings, flat cards */
+html:root .wh-auth.pink{background:transparent!important;color:#E8457A!important;box-shadow:none!important;padding:0 4px!important;font-weight:600}
+html:root .webh{background:rgba(251,248,241,.94)!important;box-shadow:none!important}
+.hcard h1,.s h2,.wrap h2{font-family:'Bodoni Moda',Georgia,serif!important;font-weight:400!important;letter-spacing:-.2px}
+.hcard h1{font-size:clamp(32px,8vw,48px)!important;line-height:1.05!important}
+.s h2,.wrap h2{font-size:26px!important}
+.gift .gi,.gift img{border-radius:18px!important}
+.gift{box-shadow:none!important;border:0!important;background:transparent!important}
+html:root header.top{background:rgba(251,248,241,.94)!important;box-shadow:none!important;border-bottom:0!important}
+html:root header.top .pill{background:transparent!important;color:#E8457A!important;box-shadow:none!important;padding:0 4px!important;font-weight:600}
+html:root .hcard .btn.p{box-shadow:none!important}
