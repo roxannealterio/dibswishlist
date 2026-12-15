@@ -1674,6 +1674,16 @@ body::before{background:var(--pin-bg,#FBF8F1)!important;-webkit-backdrop-filter:
 :root .pin-noimg::after{content:'♡';position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#E8457A;opacity:.55;pointer-events:none}
 :root :is(.grid .item .ph,.tcard .tph):has(img:not([data-loaded])){background:#F3EEE8!important}
 :root img.fi[data-loaded]{opacity:1!important}
+/* calm pass: no flashing, fading or jumping */
+:root .screen-in>*{animation:none!important}
+:root img.fi,:root img.fi.on{opacity:1!important;transition:none!important}
+:root :is(.tcard .tph,.grid .item .ph,.pin,.col4,.wl2) img{transition:none!important;opacity:1!important}
+:root :is(.tcard .tph,.grid .item .ph,.pin,.col4,.wl2) img:not([data-loaded]){opacity:1!important}
+:root :is(.tcard .tph,.grid .item .ph) :is(img[data-loaded]){background:#fff}
+:root :is(.trail,.wlrail,.ex-rail,.srail){scroll-snap-type:none!important}
+:root .wl2 .col4{background:#F3EEE8!important;position:relative}
+:root .wl2 .col4:not(:has(img))::after{content:'♡';position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#E8457A;opacity:.45}
+:root .wl2 .col4>:not(img):empty{background:#F3EEE8!important}
 
 
 </style>
