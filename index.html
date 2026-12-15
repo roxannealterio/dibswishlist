@@ -1671,6 +1671,11 @@ body::before{background:var(--pin-bg,#FBF8F1)!important;-webkit-backdrop-filter:
 :root[data-theme] .wel2 .btn2.line,:root .wel2 .wl-act .btn2.line{color:#2B1B1F!important;border-color:#E3D8D4!important}
 :root .wel2 .lockup small{color:#E8457A!important}
 :root .wel2 .wdots2 i:not(.on){background:#E9DDD9!important}
+/* a photo the store won't share: soft tile with a heart instead of an empty white box */
+:root .pin-noimg{background:#F3EEE8!important;position:relative}
+:root .pin-noimg img{opacity:0!important}
+:root .pin-noimg::after{content:'♡';position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#E8457A;opacity:.55;pointer-events:none}
+:root :is(.grid .item .ph,.tcard .tph):has(img:not([data-loaded])){background:#F3EEE8!important}
 
 </style>
 
@@ -4318,9 +4323,18 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
    through an image CDN, and fall back to the store's own file if that ever fails */
 ;(function(){if(window.__imgProxy)return;window.__imgProxy=1;
  const skip=/wsrv\.nl|brandfetch|dibswishlist\.com|^data:|^blob:/;
+ const shop=/\/cdn\/shop\/|cdn\.shopify\.com|\/cdn-cgi\/image\//;
+ const small=s=>{try{const u=new URL(s);if(/\/cdn\/shop\/|cdn\.shopify\.com/.test(s)){const w=+u.searchParams.get('width')||0;if(!w||w>720){u.searchParams.set('width','720');u.searchParams.delete('height')}return u.toString()}}catch(e){}return null};
  const fix=i=>{const s=i.getAttribute('src');if(!s||!/^https?:\/\//.test(s)||skip.test(s)||i.dataset.o)return;
-  i.dataset.o=s;i.src='https://wsrv.nl/?url='+encodeURIComponent(s)+'&w=720&we&output=webp&q=78'};
- document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.dataset.o&&i.src.includes('wsrv.nl')){e.stopImmediatePropagation();i.src=i.dataset.o}},true);
+  i.dataset.o=s;const d=small(s);
+  if(d){if(d!==s)i.src=d;return}
+  i.src='https://wsrv.nl/?url='+encodeURIComponent(s)+'&w=720&we&output=webp&q=78';
+  /* if the resizer is slow on a first visit, show the store's own photo instead of waiting */
+  setTimeout(()=>{if(i.isConnected&&!(i.complete&&i.naturalWidth)&&i.src.includes('wsrv.nl'))i.src=i.dataset.o},3500)};
+ const giveUp=i=>{const c=i.closest('.ph,.tph,.pin,.col4 > *,.item')||i.parentElement;if(c)c.classList.add('pin-noimg');i.dataset.loaded=1};
+ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')return;
+  if(i.dataset.o&&i.getAttribute('src')!==i.dataset.o){e.stopImmediatePropagation();i.src=i.dataset.o;return}
+  if(i.dataset.o)giveUp(i)},true);
  const scan=r=>{if(r.tagName==='IMG')fix(r);else if(r.querySelectorAll)r.querySelectorAll('img').forEach(fix)};
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(n=>n.nodeType===1&&scan(n))}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
  scan(document.body||document.documentElement)})();
