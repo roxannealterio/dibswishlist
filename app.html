@@ -7,7 +7,7 @@
 <meta name="description" content="The free wishlist app for Australia. Save from any store, get price drop alerts and share birthday, Christmas and Secret Santa lists.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://dibswishlist.com/">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FBF8F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dibs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1568,10 +1568,7 @@ html,body,.app,#view{background:var(--pin-bg)!important}
 /* Tab bar: translucent cream, hairline */
 :root .tabbar{background:rgba(251,248,241,.94)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none!important;border-top:1px solid #EFE6E1!important}
 
-/* A little heart pattern at the very bottom of each screen */
-:root #view::after{content:"";display:block;height:96px;margin-top:0;opacity:.5;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='38' viewBox='0 0 44 38'%3E%3Cpath fill='%23F2B8CB' d='M11 15.5s-5-3.2-5-7a2.8 2.8 0 015-1.8A2.8 2.8 0 0116 8.5c0 3.8-5 7-5 7zM33 34.5s-5-3.2-5-7a2.8 2.8 0 015-1.8 2.8 2.8 0 015 1.8c0 3.8-5 7-5 7z'/%3E%3C/svg%3E");
- -webkit-mask-image:linear-gradient(to bottom,transparent,#000 60%);mask-image:linear-gradient(to bottom,transparent,#000 60%)}
+/* (bottom heart pattern removed: it added empty space under every screen) */
 :root :is(.webh,.topbar,.apphead,.lhead-bar,#view>.bar){background:rgba(251,248,241,.94)!important;box-shadow:none!important}
 
 /* Top bar: quiet. The sign-up pill becomes a pink text link */
@@ -1599,7 +1596,7 @@ html,body,.app,#view{background:var(--pin-bg)!important}
 
 :root .wfoot2{padding-bottom:8px!important;margin-top:28px!important}
 :root #view{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
-:root body:has(#tabbar:not([hidden])) #view{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+:root body:has(#tabbar:not([hidden])) #view{padding-bottom:12px!important}
 
 /* Banner headline in the same serif as the posts */
 :root .b2-in b{font-family:'Bodoni Moda',Georgia,serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.3px!important;font-size:30px!important;line-height:1.02!important}
@@ -2485,7 +2482,7 @@ async function handleHash(){const h=location.hash;if(!h||h.length<4)return;histo
  document.addEventListener('dibsfit',()=>requestAnimationFrame(()=>all&&all()));
  document.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG')fit(e.target)},true);
  const all=()=>document.querySelectorAll('#view img, .sheet img').forEach(im=>{if(im.naturalWidth)fit(im)});
- window.fitImgs=all;let q=0;const soon=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;all()})};new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});addEventListener('scroll',soon,{passive:true,capture:true});addEventListener('resize',soon);setTimeout(all,1500)})();
+ window.fitImgs=all;let q=0;const soon=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;all()})};new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',soon);setTimeout(all,1500)})();
 
 /* ============ how-to-save tutorials (animated phone walkthroughs) ============ */
 const DEMO_ART=`<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="300" height="300" fill="#F6E4DF"/><path d="M128 52h44l6 26c18 8 26 22 26 22l-18 18-10-8 2 26 30 116H94l30-116 2-26-10 8-18-18s8-14 26-22z" fill="#E9A6A9"/><path d="M128 52c4 14 40 14 44 0" fill="none" stroke="#D88C90" stroke-width="3"/><path d="M118 152h64" stroke="#D88C90" stroke-width="3"/></svg>`;
@@ -3192,7 +3189,7 @@ V.list=(orig=>()=>{const h=orig();const l=listOf(route.p);if(!l||!l.sale)return 
 /* home: seasonal card */
 /* Christmas: from November until Christmas Eve, a Christmas list card sits on Home too (alongside Black Friday) */
 function xmasHomeCard(){const w=saleWhen('xmas');if(!w||w.on||w.days>55)return '';return saleHomeCard({k:'xmas',w})}
-V.home=(orig=>()=>{const h=orig();if(MODE==='web')return h;const xm=xmasHomeCard();const u=upcomingSale();const fc=xm&&typeof festiveCard==='function'?festiveCard():'';const c=xm?xm+(fc?`<section class="g">${fc}</section>`:'')+(u?saleMiniCard(u):''):saleHomeCard();if(!c)return h;const i=h.indexOf('<div class="g sec2">');return i<0?h:h.slice(0,i)+c+h.slice(i)})(V.home);
+/* Christmas / sale countdown cards removed from the home screen (too busy) */
 /* item view: the price you'd pay */
 V.item=(orig=>()=>{const h=orig();const it=itemOf(route.p);if(!it)return h;const inSale=S.lists.find(l=>l.sale&&l.items.some(x=>x.id===it.id));const hit=it.target!=null&&it.price!=null&&it.price<=it.target;
  const box=`<div class="tgt ${hit?'hit':''}"><div class="tx"><small>${inSale?esc(SALES[inSale.sale].name)+' · ':''}Price you’d pay</small><b>${it.target!=null?money(it.target,it.currency):'Not set'}</b>${hit?`<span>It’s at your price now</span>`:it.target!=null?`<span>We’ll tell you when it drops to this</span>`:`<span>Set one and we’ll tell you when it drops to it</span>`}</div><button class="btn s xs" data-act="set-target" data-id="${it.id}">${it.target!=null?'Change':'Set price'}</button></div>`;
@@ -3795,7 +3792,7 @@ const ssoAllowed=v=>{if(!SSO_ON)return v==='apple'&&IN_APP&&!ANDROID;if(!SSO_ON[
 (()=>{if(!IN_APP)return;try{document.documentElement.classList.add('in-app')}catch(e){}let last=null;
  /* the real height of the clock area on this phone (Dynamic Island phones are taller than the status bar itself) */
  const topInset=()=>{try{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';document.body.appendChild(d);const h=d.offsetHeight;d.remove();return h}catch(e){return 0}};
- const sync=()=>{const cover=!document.querySelector('.wel2,.up-hero,.obtop,.ob2,#sheet-root .scrim,#coach-root .coach,#sim-root .sim');if(cover!==last){last=cover;const top=topInset();nativeSay('statusbar',top?{cover,top}:{cover})}};
+ const sync=()=>{const cover=!document.querySelector('.wel2,.up-hero,.obtop,.ob2,#sheet-root .scrim,#coach-root .coach,#sim-root .sim');if(cover!==last){last=cover;const top=topInset();const bg=getComputedStyle(document.querySelector('.apphead,.webh,.topbar,#view')||document.body).backgroundColor;nativeSay('statusbar',top?{cover,top,color:'#FBF8F1',bg}:{cover,color:'#FBF8F1',bg})}};
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{sync()}catch(e){}return r};setTimeout(sync,0);
  /* pop-up sheets dim the whole screen, so the bar steps aside while one is open */
  ['sheet-root','coach-root','sim-root'].forEach(id=>{try{const el=document.getElementById(id);if(el)new MutationObserver(()=>sync()).observe(el,{childList:true,subtree:true})}catch(e){}})})();
