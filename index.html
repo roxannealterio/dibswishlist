@@ -4138,7 +4138,7 @@ if(MODE==='web'&&!IS_DEMO&&!APP_LIVE()){fetch(API('/api/status')).then(r=>r.ok?r
    A home card, a banner on shared and public lists (so everyone an entrant sends their list to sees it), and a one-time
    pop-up on the website. Entries happen on dibswishlist.com/giveaway.html, where the full terms are. */
 const GW_FROM=Date.parse('2026-11-07T00:00:00Z'),GW_TO=Date.parse('2026-12-20T13:59:59Z');
-const gwOn=()=>{if(IS_DEMO)return false;const n=Date.now();let pv=false;try{pv=localStorage.getItem('dibs-gw-preview')==='1'}catch(e){}return pv||(n>=GW_FROM&&n<=GW_TO)};
+const gwOn=()=>{return false;/* giveaway switched off 15 Dec */if(IS_DEMO)return false;const n=Date.now();let pv=false;try{pv=localStorage.getItem('dibs-gw-preview')==='1'}catch(e){}return pv||(n>=GW_FROM&&n<=GW_TO)};
 const gwLeft=()=>{const d=Math.ceil((GW_TO-Date.now())/864e5);return d<=1?'Closes tonight':d+' days left'};
 function gwOpen(src){const s=(window.DIBS_CONFIG||{}).siteUrl||'https://dibswishlist.com';const url=s.replace(/\/?$/,'/')+'giveaway.html'+(src?'?utm_source=dibs&utm_medium='+src:'');
  if(IN_APP)nativeSay('open',{url});else if(MODE==='web'&&location.hostname.endsWith('dibswishlist.com'))location.href=url;else window.open(url,'_blank','noopener')}
