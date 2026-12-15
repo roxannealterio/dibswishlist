@@ -4274,12 +4274,23 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
 /* keep already-loaded pictures between screen updates, so tiles don't flash white and reload */
 ;(function(){if(typeof render!=='function'||render.__keepImgs)return;const _p=render;
  render=function(){const v=document.getElementById('view');const old=new Map();
-  if(v)v.querySelectorAll('img').forEach(i=>{if(i.complete&&i.naturalWidth&&i.src&&!old.has(i.src))old.set(i.src,i)});
+  if(v)v.querySelectorAll('img').forEach(i=>{const k=i.dataset.o||i.src;if(i.complete&&i.naturalWidth&&k&&!old.has(k))old.set(k,i)});
   const x=_p.apply(this,arguments);
   if(old.size&&v)v.querySelectorAll('img').forEach(n=>{const o=old.get(n.src);if(!o||o===n||o.isConnected)return;old.delete(n.src);
    for(const a of [...o.attributes])if(a.name!=='src'&&!n.hasAttribute(a.name))o.removeAttribute(a.name);
    for(const a of [...n.attributes])if(a.name!=='src'&&o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
    n.replaceWith(o)});
   return x};render.__keepImgs=1})();
+
+/* product photos come straight from each store, often 2000px+ and several MB each: serve them resized and compressed
+   through an image CDN, and fall back to the store's own file if that ever fails */
+;(function(){if(window.__imgProxy)return;window.__imgProxy=1;
+ const skip=/wsrv\.nl|brandfetch|dibswishlist\.com|^data:|^blob:/;
+ const fix=i=>{const s=i.getAttribute('src');if(!s||!/^https?:\/\//.test(s)||skip.test(s)||i.dataset.o)return;
+  i.dataset.o=s;i.src='https://wsrv.nl/?url='+encodeURIComponent(s)+'&w=720&we&output=webp&q=78'};
+ document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.dataset.o&&i.src.includes('wsrv.nl')){e.stopImmediatePropagation();i.src=i.dataset.o}},true);
+ const scan=r=>{if(r.tagName==='IMG')fix(r);else if(r.querySelectorAll)r.querySelectorAll('img').forEach(fix)};
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(n=>n.nodeType===1&&scan(n))}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+ scan(document.body||document.documentElement)})();
 </script></body>
 </html>
