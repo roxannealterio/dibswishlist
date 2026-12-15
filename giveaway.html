@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-AU">
-<head>
+<head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Christmas Wishlist Giveaway · Dibs Wishlist</title>
@@ -197,13 +197,13 @@ h2,.done h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-si
 
 <script>
 (function(){
-  var OPEN=Date.parse('2026-11-07T00:00:00Z'),CLOSE=Date.parse('2026-12-20T13:59:59Z');
+  var OPEN=Date.parse('2026-11-07T00:00:00Z'),CLOSE=Date.parse('2026-12-15T07:00:00Z');
   var cfg=window.DIBS_CONFIG||{};var api=(cfg.apiBase||'').replace(/\/$/,'')||'/api';
   var $=function(id){return document.getElementById(id)};
   var ref='';try{var m=location.search.match(/[?&]r=([a-z0-9]{6,12})/i);if(m){ref=m[1].toLowerCase();localStorage.setItem('dibs-gw-by',ref)}else ref=localStorage.getItem('dibs-gw-by')||''}catch(e){}
   var preview=/[?&]preview=1/.test(location.search);
   var now=Date.now(),f=$('f');
-  if(now>CLOSE){$('status').textContent='The giveaway has closed. Thanks to everyone who entered!';$('formbox').innerHTML='<p>Entries closed at 11:59pm AEST on 20 December 2026. Winners are contacted by 23 December.</p>'}
+  if(now>CLOSE){$('status').textContent='The giveaway has closed. Thanks to everyone who entered!';$('formbox').innerHTML='<p>Entries are now closed.</p>'}
   else if(now<OPEN&&!preview){$('go').disabled=true;$('go').textContent='Opening soon'}
   if(location.hash==='#terms')$('terms').open=true;
   document.querySelectorAll('a[href="#terms"]').forEach(function(a){a.addEventListener('click',function(){$('terms').open=true})});

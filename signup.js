@@ -15,7 +15,7 @@
    '.dsu label input{margin-top:2px;accent-color:#E8457A}.dsu .m{min-height:1em;margin:8px 0 0;font-size:13px;color:#C2366A}.dsu .hp{position:absolute;left:-9999px}'+
    '.dsx{position:fixed;right:16px;bottom:16px;z-index:9999;max-width:360px;margin:0;box-shadow:0 12px 40px rgba(43,27,31,.18);transform:translateY(140%);transition:transform .35s ease}'+
    '.dsx.on{transform:none}.dsx .c{position:absolute;top:8px;right:10px;background:none;color:#8a767c;font-size:22px;padding:4px 8px}'+
-   '@media(max-width:520px){.dsx{left:12px;right:12px;bottom:12px;max-width:none}.dsu .r{flex-direction:column}.dsu button{padding:12px}}';
+   '@media(max-width:520px){.dsx{left:12px;right:12px;bottom:12px;max-width:none}.dsx{display:none!important}.dsu .r{flex-direction:column}.dsu button{padding:12px}}';
   function form(cls,close){return '<form class="dsu '+cls+'" novalidate>'+(close?'<button type="button" class="c" aria-label="Close">×</button>':'')+
    '<b>Get price-drop alerts ♡</b><p>Sale reminders for the January sales, Valentine’s, EOFY and more. No spam.</p>'+
    '<div class="r"><input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required><button type="submit">Sign up</button></div>'+

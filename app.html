@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dibs Wishlist: Wishlist App, Price Alerts &amp; Gift Registry</title>
 <meta name="description" content="The free wishlist app for Australia. Save from any store, get price drop alerts and share birthday, Christmas and Secret Santa lists.">
-<meta name="robots" content="index,follow,max-image-preview:large">
+
 <link rel="canonical" href="https://dibswishlist.com/">
 <meta name="theme-color" content="#FBF8F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,7 +37,7 @@
 /* Layout: phone-width app column; light blush ground, white cards, rose brand accent, deep plum ink. Product photography carries the colour. */
 :root{
   --chrome:#F1E4E0; --bg:#FBF6F4; --surface:#FFFFFF; --fill:#F5EAE7; --fill-2:#ECDCD7; --photo:#F3E3DF;
-  --ink:#2B1B1F; --ink-2:#6C5559; --ink-3:#A28C8F; --hair:rgba(43,27,31,.09);
+  --ink:#2B1B1F; --ink-2:#6C5559; --ink-3:#8a767c; --hair:rgba(43,27,31,.09);
   --rose:#E2627A; --rose-2:#F28A8F; --rose-tint:#FCE6E8; --rose-ink:#B8435A;
   --gold:#B88E66; --gold-tint:#F8EBE2; --cta:#2B1B1F; --on-cta:#FFFFFF; --good:#3E8A63; --good-tint:#E3F2E9; --bad:#C2463F;
   --glass:rgba(251,246,244,.82); --glass-btn:rgba(255,255,255,.78); --scrim:rgba(43,20,26,.42);
@@ -259,7 +259,7 @@ textarea.inp{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
 .slide h2{font-size:27px;line-height:1.12;margin-top:22px;color:#2B1B1F}
 .slide p{color:#6C5559;margin-top:8px;max-width:30ch}
 .mock{width:232px;border-radius:34px;background:#fff;box-shadow:0 24px 60px rgba(120,40,60,.22),0 0 0 7px #2B1B1F;overflow:hidden;position:relative;color:#2B1B1F;text-align:left}
-.mock .mh{padding:12px 12px 8px;font-size:10px;color:#A28C8F;display:flex;justify-content:space-between}
+.mock .mh{padding:12px 12px 8px;font-size:10px;color:#8a767c;display:flex;justify-content:space-between}
 .mock .mimg{aspect-ratio:1;background:#F3E3DF}
 .mock .mimg img{width:100%;height:100%;object-fit:cover}
 .mock .mt{padding:10px 12px 14px}
@@ -1098,7 +1098,7 @@ html,body{margin:0}
 .occtag{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(245,155,185,.10)}.occtag span{display:flex;flex-direction:column}.occtag b{font-size:14.5px}.occtag small{font-size:12px;color:var(--ink-2)}
 /* ============ light theme (white background, plum ink, rose accents) ============
    The screens were first designed dark; these rules re-colour the dark-only pieces for the light theme. */
-:root[data-theme="light"]{--bg:#FFFFFF;--chrome:#FFFFFF;--surface:#FFFFFF;--fill:#F7EEF0;--fill-2:#EFE2E5;--photo:#F5ECEE;--ink:#2B1B1F;--ink-2:#6C5559;--ink-3:#A28C8F;--hair:rgba(43,27,31,.10);--rose:#D9456A;--rose-ink:#B8355A;--rose-tint:#FCE7EC;--glass:rgba(255,255,255,.86);--pink:#F59BB9}
+:root[data-theme="light"]{--bg:#FFFFFF;--chrome:#FFFFFF;--surface:#FFFFFF;--fill:#F7EEF0;--fill-2:#EFE2E5;--photo:#F5ECEE;--ink:#2B1B1F;--ink-2:#6C5559;--ink-3:#8a767c;--hair:rgba(43,27,31,.10);--rose:#D9456A;--rose-ink:#B8355A;--rose-tint:#FCE7EC;--glass:rgba(255,255,255,.86);--pink:#F59BB9}
 :root[data-theme="light"] body,:root[data-theme="light"] .app{background:#fff;color:var(--ink)}
 :root[data-theme="light"] body::before{background:#fff}
 /* cards that were near-black */
@@ -1681,6 +1681,8 @@ body::before{background:var(--pin-bg,#FBF8F1)!important;-webkit-backdrop-filter:
 :root .im-og2 em{font-family:'Bodoni Moda',Georgia,serif;font-style:normal;font-size:12px;color:#2B1B1F}
 :root .pd-badge{background:#E8457A!important;color:#fff!important}
 :root[data-theme] .tabbar,:root[data-theme] .bar{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* trending prices were checked weeks ago: don't show them as sales */
+:root .tcard .toff:not(.hot),:root .tcard s{display:none!important}
 /* calm pass: no flashing, fading or jumping */
 :root .screen-in>*{animation:none!important}
 :root img.fi,:root img.fi.on{opacity:1!important;transition:none!important}
@@ -1773,7 +1775,7 @@ function prettyStore(domain,fallback){const sn=socialName(domain);if(sn&&!(fallb
 const TINTS=[['#FCE6E8','#B8435A'],['#F3E7D3','#7E5D2F'],['#E8EEDC','#38452A'],['#E3E6F3','#33395C'],['#EFE6DA','#5A4632'],['#F4DCD5','#2B1B1F'],['#E2EFEA','#1F5442'],['#EDE3F3','#4D2F66']];
 function tintFor(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return TINTS[h%TINTS.length]}
 
-const HEARD=[['Instagram','#D9467B'],['TikTok','#111111'],['A creator’s link','#E2627A'],['Pinterest','#C8232C'],['Friend or family','#6C5559'],['App Store search','#2E79F6'],['YouTube','#E0322B'],['Google','#4C8BF5'],['Podcast','#8A4BD6'],['Somewhere else','#A28C8F']];
+const HEARD=[['Instagram','#D9467B'],['TikTok','#111111'],['A creator’s link','#E2627A'],['Pinterest','#C8232C'],['Friend or family','#6C5559'],['App Store search','#2E79F6'],['YouTube','#E0322B'],['Google','#4C8BF5'],['Podcast','#8A4BD6'],['Somewhere else','#8a767c']];
 const BRINGS=['Gifts for me','Gifts for someone else','Keeping track of things I want','Waiting for sales','Discovering new products','I’m a creator'];
 
 const L='fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
@@ -2588,7 +2590,7 @@ function tutRender(){if(!TUT)return tutClose();const T=TUTS[TUT.kind],st=TUT.ste
   <div class="tb"><span>${I.back.replace('<svg','<svg style="width:20px;height:20px"')}</span><span class="url">${social?'instagram.com':D.domain}</span>${k==='button'?`<button class="${st===0?'hot':''}" data-act="tut-next" aria-label="Bookmarks">${I.bookmark}</button>`:`<button class="${st===0?'hot':''}" data-act="tut-next" aria-label="Share">${I.share}</button>`}</div></div>`;
  let over='';
  const appPaste=`<div class="ext"><header><span></span><b>${BRAND}</b><span></span></header><div class="bd"><p style="font-family:var(--head);font-size:20px;font-weight:700">Save an item</p><div style="display:flex;gap:8px"><div class="inp hot" data-act="tut-next" role="button" tabindex="0" style="flex:1;display:flex;align-items:center;border-radius:14px;color:#937C80;font-size:13.5px">Tap, then Paste</div><span class="btn r sm" style="min-height:44px;width:auto">Save</span></div><div style="align-self:flex-start;background:#2B1B1F;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;margin-left:24px">Paste</div></div></div>`;
- const pick=`<div class="ext"><header><button data-act="tut-close">Cancel</button><b>Save to ${BRAND}</b><button data-act="tut-next">Save</button></header><div class="bd"><div class="hero"><span style="width:72px;height:72px;border-radius:12px;overflow:hidden;display:block">${ART}</span><div><b>${D.title}</b><span>${D.price?D.price+' · ':''}price tracked</span></div></div><p style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#A28C8F">SAVE TO</p><div class="lst">${S.lists.slice(0,3).map((l,i)=>`<button data-act="tut-next"><i class="radio ${i===0?'on':''}"></i>${esc(l.name)}</button>`).join('')}</div><div class="inp" style="display:flex;align-items:center;color:#A28C8F;font-size:14px">Add a note (optional)</div><button class="btn r hot" data-act="tut-next" style="border-radius:999px">${I.heart} Save</button></div></div>`;
+ const pick=`<div class="ext"><header><button data-act="tut-close">Cancel</button><b>Save to ${BRAND}</b><button data-act="tut-next">Save</button></header><div class="bd"><div class="hero"><span style="width:72px;height:72px;border-radius:12px;overflow:hidden;display:block">${ART}</span><div><b>${D.title}</b><span>${D.price?D.price+' · ':''}price tracked</span></div></div><p style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#8a767c">SAVE TO</p><div class="lst">${S.lists.slice(0,3).map((l,i)=>`<button data-act="tut-next"><i class="radio ${i===0?'on':''}"></i>${esc(l.name)}</button>`).join('')}</div><div class="inp" style="display:flex;align-items:center;color:#8a767c;font-size:14px">Add a note (optional)</div><button class="btn r hot" data-act="tut-next" style="border-radius:999px">${I.heart} Save</button></div></div>`;
  const done=`<div class="done"><div class="done-card"><h3>That’s all it takes</h3><p>${it?`Your ${D.title} is already saved, so there’s nothing to do now. Next time you spot something in ${social?'Instagram or TikTok':'your browser'}, copy the link and paste it into ${BRAND}.`:`Next time you spot something in Safari, Instagram or any app, copy the link and paste it into ${BRAND}, and it lands in your list.`}</p><button class="btn2 pink" data-act="tut-finish" style="margin-top:8px;max-width:260px">${it?'Got it':'Try '+BRAND+'!'}</button></div></div>`;
  if(k==='safari'){if(st===1)over=`<div class="ss"><div class="grab"></div><div class="apps"><button><b>${I.airdrop}</b>AirDrop</button><button><b>${I.msg}</b>Messages</button><button><b>${I.mail}</b>Mail</button><button><b>${I.bookmark}</b>Notes</button></div><div class="menu" style="position:static;width:auto;box-shadow:none"><div class="hot" data-act="tut-next" role="button" tabindex="0" style="border-radius:10px">Copy ${I.copy}</div><div>Add to Bookmarks ${I.bookmark}</div><div>Add to Home Screen ${I.plus}</div></div></div>`;if(st===2)over=appPaste;if(st===3)over=pick;if(st===4)over=done}
  if(k==='social'){if(st===1)over=`<div class="ss"><div class="grab"></div><div class="menu" style="position:static;width:auto;box-shadow:none"><div class="hot" data-act="tut-next" role="button" tabindex="0" style="border-radius:10px">Copy link ${I.link}</div><div>Share to… ${I.share}</div><div>Save ${I.bookmark}</div></div></div>`;if(st===2)over=appPaste;if(st===3)over=pick;if(st===4)over=done}
