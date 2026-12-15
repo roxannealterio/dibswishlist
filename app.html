@@ -1618,6 +1618,28 @@ html,body,.app,#view{background:var(--pin-bg)!important}
 :root .btn.r{background:#E8457A!important;background-image:none!important;box-shadow:none!important;color:#fff!important}
 :root :is(.btn.s,.btn.l){box-shadow:none!important}
 :root :is(.btn2.line,.pill-out,.btn2.ghost){color:#2B1B1F!important}
+/* ---- smoothness pass ---- */
+/* masonry: fixed photo shapes so tiles never jump while pictures load */
+.grid .item .ph{background:#fff!important;border-radius:18px;overflow:hidden}
+.grid .item .ph img{aspect-ratio:4/5!important;height:auto!important;object-fit:contain!important;background:#fff}
+.grid>.item:nth-child(3n+2) .ph img{aspect-ratio:3/4!important}
+.grid>.item:nth-child(4n+3) .ph img{aspect-ratio:1/1!important}
+.grid>.item:nth-child(5n+1) .ph img{aspect-ratio:2/3!important}
+/* blur behind bars is the most expensive thing on iPhone while scrolling: use solid bars */
+:root .tabbar,:root .webh,:root #appban,:root .appban{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root .tabbar{background:#fff!important}
+:root .webh{background:var(--pin-bg)!important}
+/* swipe rows: snap to cards, keep the swipe inside the row, momentum on iPhone */
+:root :is(.trail,.tfor,.wlrail,.ex-rail,.srail,.chips2,.banners2,.pinbar){-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+:root :is(.trail,.wlrail,.ex-rail,.srail){scroll-snap-type:x proximity;scroll-padding-left:18px}
+:root :is(.trail,.wlrail,.ex-rail,.srail)>*{scroll-snap-align:start}
+:root :is(.trail,.tfor,.wlrail,.ex-rail,.srail,.chips2,.banners2)::-webkit-scrollbar{display:none}
+/* no double-tap zoom delay on taps */
+html{touch-action:manipulation}
+a,button,[data-act]{-webkit-tap-highlight-color:transparent}
+/* pressed feedback so taps feel instant */
+:root .grid>.item:active,:root .tcard:active,:root .wl2:active{transform:scale(.98);transition:transform .08s}
+
 </style>
 
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=block"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=block"><link rel="stylesheet" href="/vibe.css"></head>
@@ -4249,5 +4271,15 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();new MutationObserver(soon).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})});
   else{run();new MutationObserver(soon).observe(document.getElementById('view')||document.body,{childList:true,subtree:true})}
 })();
+/* keep already-loaded pictures between screen updates, so tiles don't flash white and reload */
+;(function(){if(typeof render!=='function'||render.__keepImgs)return;const _p=render;
+ render=function(){const v=document.getElementById('view');const old=new Map();
+  if(v)v.querySelectorAll('img').forEach(i=>{if(i.complete&&i.naturalWidth&&i.src&&!old.has(i.src))old.set(i.src,i)});
+  const x=_p.apply(this,arguments);
+  if(old.size&&v)v.querySelectorAll('img').forEach(n=>{const o=old.get(n.src);if(!o||o===n||o.isConnected)return;old.delete(n.src);
+   for(const a of [...o.attributes])if(a.name!=='src'&&!n.hasAttribute(a.name))o.removeAttribute(a.name);
+   for(const a of [...n.attributes])if(a.name!=='src'&&o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
+   n.replaceWith(o)});
+  return x};render.__keepImgs=1})();
 </script></body>
 </html>
