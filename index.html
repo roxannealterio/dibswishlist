@@ -1700,9 +1700,9 @@ body::before{background:var(--pin-bg,#FBF8F1)!important;-webkit-backdrop-filter:
 /* opening: no ghost logo fading over Home; lists hold their photo space from the first frame */
 :root .splash{background:#FBF8F1!important}
 :root .splash.out{display:none!important}
-:root #view .grid .item .ph img{aspect-ratio:4/5!important;height:auto!important;object-fit:contain!important}
-:root #view .grid .item:nth-child(4n+2) .ph img{aspect-ratio:3/4!important}
-:root #view .grid .item:nth-child(4n+3) .ph img{aspect-ratio:1/1!important}
+:root #view .grid .item .ph img[data-shape="tall"]{object-fit:cover!important}
+:root #view .grid .item .ph:has(img:not([data-loaded])){aspect-ratio:4/5!important;min-height:0}
+/* model / outfit photos (portrait) fill their tile edge to edge; product cut-outs stay whole on white */
 /* calm pass: no flashing, fading or jumping */
 :root .screen-in>*{animation:none!important}
 :root img.fi,:root img.fi.on{opacity:1!important;transition:none!important}
@@ -4380,8 +4380,8 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(n=>n.nodeType===1&&scan(n))}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
  scan(document.body||document.documentElement)})();
 /* mark pictures as loaded so they fade in (and never stay hidden if they were already cached) */
-;(function(){const mark=i=>{if(i.complete&&i.naturalWidth){i.dataset.loaded=1;i.classList.add('on')}};
- document.addEventListener('load',e=>{if(e.target.tagName==='IMG'){e.target.dataset.loaded=1;e.target.classList.add('on')}},true);
+;(function(){const mark=i=>{if(i.complete&&i.naturalWidth){i.dataset.loaded=1;i.classList.add('on');if(!i.dataset.shape)i.dataset.shape=i.naturalWidth/i.naturalHeight<0.9?'tall':'wide'}};
+ document.addEventListener('load',e=>{if(e.target.tagName==='IMG')mark(e.target)},true);
  document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.dataset.loaded=1;e.target.classList.add('on')}},true);
  new MutationObserver(()=>document.querySelectorAll('img:not([data-loaded]),img.fi:not(.on)').forEach(mark)).observe(document.documentElement,{childList:true,subtree:true});
  setInterval(()=>document.querySelectorAll('img:not([data-loaded]),img.fi:not(.on)').forEach(mark),700)})();
