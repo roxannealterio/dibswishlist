@@ -1690,6 +1690,16 @@ body::before{background:var(--pin-bg,#FBF8F1)!important;-webkit-backdrop-filter:
 :root .inspo2 .pin:nth-child(3n+2) img{aspect-ratio:4/5!important}
 :root .inspo2 .pin:nth-child(4n+3) img{aspect-ratio:2/3!important}
 :root body:has(.appban:not([hidden])) #view{padding-bottom:96px!important}
+/* photo a store blocks (e.g. Louis Vuitton): soft tile with a heart, never a "?" or a missing tile */
+:root .pin-noimg img{display:none!important}
+:root #view .grid .item .ph:is(.pin-noimg,:not(:has(img))){aspect-ratio:4/5!important;background:#F3EEE8!important;position:relative}
+:root #view .grid .item .ph:not(:has(img))::after{content:'♡';position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#E8457A;opacity:.55;pointer-events:none}
+/* opening: no ghost logo fading over Home; lists hold their photo space from the first frame */
+:root .splash{background:#FBF8F1!important}
+:root .splash.out{display:none!important}
+:root #view .grid .item .ph img{aspect-ratio:4/5!important;height:auto!important;object-fit:contain!important}
+:root #view .grid .item:nth-child(4n+2) .ph img{aspect-ratio:3/4!important}
+:root #view .grid .item:nth-child(4n+3) .ph img{aspect-ratio:1/1!important}
 /* calm pass: no flashing, fading or jumping */
 :root .screen-in>*{animation:none!important}
 :root img.fi,:root img.fi.on{opacity:1!important;transition:none!important}
