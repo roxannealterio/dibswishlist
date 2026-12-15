@@ -2304,16 +2304,16 @@ function bookmarklet(){const src=window.__EXTRACT_SRC||'';const app=appBase();
 const TABS=[['home','Home',I.home],['discover','Discover',I.discover],['wishlists','Wishlists',`<svg viewBox="0 0 24 24" ${L}><path d="M6.5 3.5h11a2 2 0 0 1 2 2v15l-7.5-4-7.5 4v-15a2 2 0 0 1 2-2Z" class="f"/></svg>`],['profile','Profile',I.user]];
 const TABOF={people:'wishlists',person:'wishlists',santa:'wishlists',santagroup:'wishlists',delete:'profile',wishlists:'wishlists',demolist:'home',advertise:'profile',owner:'profile',home:'home',discover:'discover',save:'wishlists',howto:'profile',inbox:'inbox',shared:'inbox',profile:'profile',settings:'profile',hub:'profile',become:'profile',list:'wishlists',legal:'profile'};
 const NOTAB=['welcome','onboard','item','login','signup','upgrade','mysanta'];
-function render(anim){const n=route.n,v=$('#view');SHOWN=[];const _sx=anim?null:[...v.querySelectorAll('*')].filter(e=>e.scrollLeft>0).map(e=>{const c=e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).join('.'):e.tagName;return [c,[...v.querySelectorAll(c)].indexOf(e),e.scrollLeft]});const web=typeof MODE!=='undefined'&&MODE==='web'&&!['welcome','login','signup','onboard'].includes(n);v.innerHTML=(web?webHeader():'')+(V[n]||V.home)()+(web?appBanner():'');document.body.classList.toggle('webmode',web);
+function render(anim){const n=route.n,v=$('#view');SHOWN=[];const _sx=anim?null:[...v.querySelectorAll('.banners,.banners2,.chips,.chips2,.rail,.slides,.srail,.tfor,.trail,.wlrail')].filter(e=>e.scrollLeft>0).map(e=>{const c=e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).join('.'):e.tagName;return [c,[...v.querySelectorAll(c)].indexOf(e),e.scrollLeft]});const web=typeof MODE!=='undefined'&&MODE==='web'&&!['welcome','login','signup','onboard'].includes(n);v.innerHTML=(web?webHeader():'')+(V[n]||V.home)()+(web?appBanner():'');document.body.classList.toggle('webmode',web);
  const tb=$('#tabbar');tb.hidden=NOTAB.includes(n)||web;
  if(!tb.hidden){const cur=TABOF[n]||'';const u=unread();const TT=(typeof tabsFor==='function'?tabsFor():TABS);tb.style.gridTemplateColumns='repeat('+TT.length+',1fr)';tb.innerHTML=TT.map(([k,l,ic])=>`<button class="${cur===k?'on':''}" data-act="tabto" data-to="${k}" aria-current="${cur===k?'page':'false'}">${ic}<span>${l}</span>${k==='inbox'&&u?`<span class="pip">${u}</span>`:''}</button>`).join('')}
  if(anim){v.classList.remove('screen-in');void v.offsetWidth;v.classList.add('screen-in')}
  if(_sx)_sx.forEach(([c,i,x])=>{try{const e=v.querySelectorAll(c)[i];if(e)e.scrollLeft=x}catch(_){}});
- fadeImgs(v);
+ fadeImgs(v);try{window.fitImgs&&window.fitImgs()}catch(_){}
  const sl=$('#slides');if(sl)sl.scrollLeft=UI.wslide*sl.clientWidth}
 
 /* Photos that are still downloading fade in instead of popping; ones already loaded show straight away. */
-function fadeImgs(root){root.querySelectorAll('img').forEach(im=>{if(im.complete&&im.naturalWidth)return;im.classList.add('fi');const on=()=>im.classList.add('on');im.addEventListener('load',on,{once:true});im.addEventListener('error',on,{once:true})})}
+const SEEN_IMG=new Set();function fadeImgs(root){root.querySelectorAll('img').forEach(im=>{const src=im.currentSrc||im.src;if((im.complete&&im.naturalWidth)||SEEN_IMG.has(src))return;im.classList.add('fi');const on=()=>{im.classList.add('on');SEEN_IMG.add(im.currentSrc||im.src)};im.addEventListener('load',on,{once:true});im.addEventListener('error',on,{once:true})})}
 
 /* ============ events ============ */
 function finishOb(){S.onboarded=true;persist();tab('home')}
@@ -2482,7 +2482,7 @@ async function handleHash(){const h=location.hash;if(!h||h.length<4)return;histo
  document.addEventListener('dibsfit',()=>requestAnimationFrame(()=>all&&all()));
  document.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG')fit(e.target)},true);
  const all=()=>document.querySelectorAll('#view img, .sheet img').forEach(im=>{if(im.naturalWidth)fit(im)});
- window.fitImgs=all;let q=0;const soon=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;all()})};new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',soon);setTimeout(all,1500)})();
+ window.fitImgs=all;let q=0;const soon=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;all()})};{const mo=new MutationObserver(soon);['view','sheet-root'].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})}addEventListener('resize',soon);setTimeout(all,1500)})();
 
 /* ============ how-to-save tutorials (animated phone walkthroughs) ============ */
 const DEMO_ART=`<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="300" height="300" fill="#F6E4DF"/><path d="M128 52h44l6 26c18 8 26 22 26 22l-18 18-10-8 2 26 30 116H94l30-116 2-26-10 8-18-18s8-14 26-22z" fill="#E9A6A9"/><path d="M128 52c4 14 40 14 44 0" fill="none" stroke="#D88C90" stroke-width="3"/><path d="M118 152h64" stroke="#D88C90" stroke-width="3"/></svg>`;
@@ -4097,7 +4097,15 @@ setTimeout(()=>{if(!gwOn()||IN_APP||typeof MODE==='undefined'||MODE!=='web')retu
  const pics=['fitness','airwrap','dress'].map((n,i)=>`<span style="aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#fff"><img src="/img/giveaway/${n}.jpg" alt="" style="width:100%;height:100%;display:block;object-fit:${n==='airwrap'?'contain':'cover'};object-position:top"></span>`).join('');
  const m=document.createElement('div');m.id='gw-modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Christmas Wishlist Giveaway');
  m.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(30,17,22,.55);animation:gwfade .25s ease';
- m.innerHTML=`<style>@keyframes gwfade{from{opacity:0}}@keyframes gwpop{from{opacity:0;transform:translateY(16px) scale(.96)}}@media (prefers-reduced-motion:reduce){#gw-modal,#gw-modal>div{animation:none!important}}</style>
+ m.innerHTML=`<style>@keyframes gwfade{from{opacity:0}}@keyframes gwpop{from{opacity:0;transform:translateY(16px) scale(.96)}}@media (prefers-reduced-motion:reduce){#gw-modal,#gw-modal>div{animation:none!important}}
+/* performance: product rails swipe freely (no hard snap); no live blur behind the bars while scrolling */
+.rail,.trail,.srail,.wlrail{scroll-snap-type:x proximity!important}
+html.in-app .tabbar,html.in-app .webh,html.in-app .topbar,html.in-app .apphead,html.in-app .lhead-bar,html.in-app #view>.bar,html.in-app .heart{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.in-app .tabbar{background:rgba(251,248,241,.98)!important}
+html.in-app :is(.webh,.topbar,.apphead,.lhead-bar,#view>.bar){background:rgb(251,248,241)!important}
+html.in-app .heart{background:rgba(255,255,255,.92)!important}
+img{-webkit-user-drag:none}
+</style>
  <div style="position:relative;width:100%;max-width:420px;max-height:calc(100vh - 40px);overflow:auto;background:#FBF8F1;border-radius:28px;padding:30px 20px 18px;text-align:center;box-shadow:0 24px 60px rgba(30,17,22,.35);animation:gwpop .3s cubic-bezier(.2,.9,.3,1.2)">
  <button type="button" data-gw="close" aria-label="Close" style="position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:#9b8a8f;font-size:26px;line-height:1;cursor:pointer">×</button>
  <p style="margin:0;font-weight:600;color:#E8457A;letter-spacing:.18em;font-size:11px">CHRISTMAS GIVEAWAY</p>
