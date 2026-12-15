@@ -1683,6 +1683,13 @@ body::before{background:var(--pin-bg,#FBF8F1)!important;-webkit-backdrop-filter:
 :root[data-theme] .tabbar,:root[data-theme] .bar{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* trending prices were checked weeks ago: don't show them as sales */
 :root .tcard .toff:not(.hot),:root .tcard s{display:none!important}
+/* audit 16 Dec: board covers fill all four cells, feed photos keep their space, app banner never covers content */
+:root .wl2 .col4{grid-template-columns:2fr 1fr!important;grid-template-rows:1fr 1fr!important}
+:root .wl2 .col4>img:nth-child(n+4){display:none!important}
+:root .inspo2 .pin img{aspect-ratio:3/4!important;object-fit:cover!important;height:auto!important}
+:root .inspo2 .pin:nth-child(3n+2) img{aspect-ratio:4/5!important}
+:root .inspo2 .pin:nth-child(4n+3) img{aspect-ratio:2/3!important}
+:root body:has(.appban:not([hidden])) #view{padding-bottom:96px!important}
 /* calm pass: no flashing, fading or jumping */
 :root .screen-in>*{animation:none!important}
 :root img.fi,:root img.fi.on{opacity:1!important;transition:none!important}
@@ -4329,9 +4336,9 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
 /* keep already-loaded pictures between screen updates, so tiles don't flash white and reload */
 ;(function(){if(typeof render!=='function'||render.__keepImgs)return;const _p=render;
  render=function(){const v=document.getElementById('view');const old=new Map();
-  if(v)v.querySelectorAll('img').forEach(i=>{const k=i.dataset.o||i.src;if(i.complete&&i.naturalWidth&&k&&!old.has(k))old.set(k,i)});
+  if(v)v.querySelectorAll('img').forEach(i=>{if(!(i.complete&&i.naturalWidth))return;for(const k of [i.dataset.o,i.getAttribute('src'),i.src])if(k&&!old.has(k))old.set(k,i)});
   const x=_p.apply(this,arguments);
-  if(old.size&&v)v.querySelectorAll('img').forEach(n=>{const o=old.get(n.src);if(!o||o===n||o.isConnected)return;old.delete(n.src);
+  const used=new Set();if(old.size&&v)v.querySelectorAll('img').forEach(n=>{const o=old.get(n.getAttribute('src'))||old.get(n.src);if(!o||o===n||o.isConnected||used.has(o))return;used.add(o);
    for(const a of [...o.attributes])if(a.name!=='src'&&!n.hasAttribute(a.name))o.removeAttribute(a.name);
    for(const a of [...n.attributes])if(a.name!=='src'&&o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
    n.replaceWith(o)});
@@ -4348,7 +4355,8 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
   if(d){if(d!==s)i.src=d;return}
   i.src='https://wsrv.nl/?url='+encodeURIComponent(s)+'&w=720&we&output=webp&q=78';
   /* if the resizer is slow on a first visit, show the store's own photo instead of waiting */
-  setTimeout(()=>{if(i.isConnected&&!(i.complete&&i.naturalWidth)&&i.src.includes('wsrv.nl'))i.src=i.dataset.o},3500)};
+  const arm=()=>setTimeout(()=>{if(i.isConnected&&!(i.complete&&i.naturalWidth)&&i.src.includes('wsrv.nl'))i.src=i.dataset.o},3500);
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();arm()}},{rootMargin:'200px'});io.observe(i)}else arm()};
  const giveUp=i=>{const c=i.closest('.ph,.tph,.pin,.col4 > *,.item')||i.parentElement;if(c)c.classList.add('pin-noimg');i.dataset.loaded=1;i.classList.add('on')};
  document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')return;
   if(i.dataset.o&&i.getAttribute('src')!==i.dataset.o){e.stopImmediatePropagation();i.src=i.dataset.o;return}
