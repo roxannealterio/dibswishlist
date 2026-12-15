@@ -1676,6 +1676,8 @@ body::before{background:var(--pin-bg,#FBF8F1)!important;-webkit-backdrop-filter:
 :root .pin-noimg img{opacity:0!important}
 :root .pin-noimg::after{content:'♡';position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#E8457A;opacity:.55;pointer-events:none}
 :root :is(.grid .item .ph,.tcard .tph):has(img:not([data-loaded])){background:#F3EEE8!important}
+:root img.fi[data-loaded]{opacity:1!important}
+
 
 </style>
 
@@ -4331,7 +4333,7 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
   i.src='https://wsrv.nl/?url='+encodeURIComponent(s)+'&w=720&we&output=webp&q=78';
   /* if the resizer is slow on a first visit, show the store's own photo instead of waiting */
   setTimeout(()=>{if(i.isConnected&&!(i.complete&&i.naturalWidth)&&i.src.includes('wsrv.nl'))i.src=i.dataset.o},3500)};
- const giveUp=i=>{const c=i.closest('.ph,.tph,.pin,.col4 > *,.item')||i.parentElement;if(c)c.classList.add('pin-noimg');i.dataset.loaded=1};
+ const giveUp=i=>{const c=i.closest('.ph,.tph,.pin,.col4 > *,.item')||i.parentElement;if(c)c.classList.add('pin-noimg');i.dataset.loaded=1;i.classList.add('on')};
  document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')return;
   if(i.dataset.o&&i.getAttribute('src')!==i.dataset.o){e.stopImmediatePropagation();i.src=i.dataset.o;return}
   if(i.dataset.o)giveUp(i)},true);
@@ -4339,10 +4341,10 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(n=>n.nodeType===1&&scan(n))}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
  scan(document.body||document.documentElement)})();
 /* mark pictures as loaded so they fade in (and never stay hidden if they were already cached) */
-;(function(){const mark=i=>{if(i.complete&&i.naturalWidth)i.dataset.loaded=1};
- document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.dataset.loaded=1},true);
- document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.dataset.loaded=1},true);
- new MutationObserver(()=>document.querySelectorAll('img:not([data-loaded])').forEach(mark)).observe(document.documentElement,{childList:true,subtree:true});
- setInterval(()=>document.querySelectorAll('img:not([data-loaded])').forEach(mark),1500)})();
+;(function(){const mark=i=>{if(i.complete&&i.naturalWidth){i.dataset.loaded=1;i.classList.add('on')}};
+ document.addEventListener('load',e=>{if(e.target.tagName==='IMG'){e.target.dataset.loaded=1;e.target.classList.add('on')}},true);
+ document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.dataset.loaded=1;e.target.classList.add('on')}},true);
+ new MutationObserver(()=>document.querySelectorAll('img:not([data-loaded]),img.fi:not(.on)').forEach(mark)).observe(document.documentElement,{childList:true,subtree:true});
+ setInterval(()=>document.querySelectorAll('img:not([data-loaded]),img.fi:not(.on)').forEach(mark),700)})();
 </script></body>
 </html>
