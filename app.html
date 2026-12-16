@@ -1705,6 +1705,10 @@ html:root .webh{background:#FBF8F1!important}
 :root body:has(.webh) #view>header.bar{top:68px}
 :root #view .grid .item .ph:has(img:not([data-loaded])){aspect-ratio:3/4!important}
 :root .inspo2 .pin img:not([data-loaded]){background:#F3EEE8!important;aspect-ratio:3/4}
+html:root body .webh{background:#FBF8F1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root body:has(.webh) #view>header.bar{top:68px!important}
+:root .wl2 .col4:not(:has(>img:nth-child(3)))>img{grid-row:1/3!important}
+:root .wl2 .col4:not(:has(>img:nth-child(2)))>img{grid-column:1/3!important}
 /* calm pass: no flashing, fading or jumping */
 :root .screen-in>*{animation:none!important}
 :root img.fi,:root img.fi.on{opacity:1!important;transition:none!important}
