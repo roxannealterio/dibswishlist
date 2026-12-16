@@ -1701,8 +1701,13 @@ body::before{background:var(--pin-bg,#FBF8F1)!important;-webkit-backdrop-filter:
 :root .splash{background:#FBF8F1!important}
 :root .splash.out{display:none!important}
 :root #view .grid .item .ph img[data-shape="tall"]{object-fit:cover!important}
-:root #view .grid .item .ph:has(img:not([data-loaded])){aspect-ratio:4/5!important;min-height:0}
+
 /* model / outfit photos (portrait) fill their tile edge to edge; product cut-outs stay whole on white */
+/* audit 16 Dec pm: solid website top bar, page titles sit under it; loading photos hold a 3/4 space */
+html:root .webh{background:#FBF8F1!important}
+:root body:has(.webh) #view>header.bar{top:68px}
+:root #view .grid .item .ph:has(img:not([data-loaded])){aspect-ratio:3/4!important}
+:root .inspo2 .pin img:not([data-loaded]){background:#F3EEE8!important;aspect-ratio:3/4}
 /* calm pass: no flashing, fading or jumping */
 :root .screen-in>*{animation:none!important}
 :root img.fi,:root img.fi.on{opacity:1!important;transition:none!important}
@@ -4373,10 +4378,10 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
   /* if the resizer is slow on a first visit, show the store's own photo instead of waiting */
   const arm=()=>setTimeout(()=>{if(i.isConnected&&!(i.complete&&i.naturalWidth)&&i.src.includes('wsrv.nl'))i.src=i.dataset.o},3500);
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();arm()}},{rootMargin:'200px'});io.observe(i)}else arm()};
- function giveUp(i){if(i.dataset.o)bad.add(i.dataset.o);i.style.visibility='hidden';const c=i.closest('.ph,.tph,.pin,.item');if(c&&!c.querySelector('img:not([style*=hidden])'))c.classList.add('pin-noimg');i.dataset.loaded=1;i.classList.add('on')}
+ function giveUp(i){if(i.dataset.o)bad.add(i.dataset.o);if(i.closest('.col4')){i.remove();return}i.style.visibility='hidden';const c=i.closest('.ph,.tph,.pin,.item');if(c&&!c.querySelector('img:not([style*=hidden])'))c.classList.add('pin-noimg');i.dataset.loaded=1;i.classList.add('on')}
  document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')return;
   if(i.dataset.o&&i.getAttribute('src')!==i.dataset.o){e.stopImmediatePropagation();i.src=i.dataset.o;return}
-  if(i.dataset.o)giveUp(i)},true);
+  if(i.dataset.o)giveUp(i);else if(i.closest('.col4')){if(i.getAttribute('src'))bad.add(i.getAttribute('src'));i.remove()}},true);
  const scan=r=>{if(r.tagName==='IMG')fix(r);else if(r.querySelectorAll)r.querySelectorAll('img').forEach(fix)};
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(n=>n.nodeType===1&&scan(n))}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
  scan(document.body||document.documentElement)})();
