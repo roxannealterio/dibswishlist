@@ -4362,14 +4362,15 @@ try{S.shared=(S.shared||[]).map(x=>cleanSharedList(x))}catch(e){}
  const skip=/wsrv\.nl|brandfetch|dibswishlist\.com|^data:|^blob:/;
  const shop=/\/cdn\/shop\/|cdn\.shopify\.com|\/cdn-cgi\/image\//;
  const small=s=>{try{const u=new URL(s);if(/\/cdn\/shop\/|cdn\.shopify\.com/.test(s)){const w=+u.searchParams.get('width')||0;if(!w||w>720){u.searchParams.set('width','720');u.searchParams.delete('height')}return u.toString()}}catch(e){}return null};
+ const bad=window.__badImgs||(window.__badImgs=new Set());
  const fix=i=>{const s=i.getAttribute('src');if(!s||!/^https?:\/\//.test(s)||skip.test(s)||i.dataset.o)return;
-  i.dataset.o=s;const d=small(s);
+  i.dataset.o=s;if(bad.has(s)){giveUp(i);return}const d=small(s);
   if(d){if(d!==s)i.src=d;return}
   i.src='https://wsrv.nl/?url='+encodeURIComponent(s)+'&w=720&we&output=webp&q=78';
   /* if the resizer is slow on a first visit, show the store's own photo instead of waiting */
   const arm=()=>setTimeout(()=>{if(i.isConnected&&!(i.complete&&i.naturalWidth)&&i.src.includes('wsrv.nl'))i.src=i.dataset.o},3500);
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();arm()}},{rootMargin:'200px'});io.observe(i)}else arm()};
- const giveUp=i=>{const c=i.closest('.ph,.tph,.pin,.col4 > *,.item')||i.parentElement;if(c)c.classList.add('pin-noimg');i.dataset.loaded=1;i.classList.add('on')};
+ function giveUp(i){if(i.dataset.o)bad.add(i.dataset.o);i.style.visibility='hidden';const c=i.closest('.ph,.tph,.pin,.item');if(c&&!c.querySelector('img:not([style*=hidden])'))c.classList.add('pin-noimg');i.dataset.loaded=1;i.classList.add('on')}
  document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')return;
   if(i.dataset.o&&i.getAttribute('src')!==i.dataset.o){e.stopImmediatePropagation();i.src=i.dataset.o;return}
   if(i.dataset.o)giveUp(i)},true);
