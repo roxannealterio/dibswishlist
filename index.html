@@ -1713,6 +1713,9 @@ html:root body .webh{background:#FBF8F1!important;-webkit-backdrop-filter:none!i
 :root .wl2 .col4:not(:has(>img:nth-child(3)))>img{grid-row:1/3!important}
 :root .wl2 .col4:not(:has(>img:nth-child(2)))>img{grid-column:1/3!important}
 :root #view>.webh,html:root body #view>.webh{background:#FBF8F1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* 17 Dec: the "Get the app" banner sits in the page instead of floating over products and forms */
+html:root body .appban{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:24px 16px 32px!important;box-shadow:none!important;border:1px solid #EFE6E1!important;transform:none!important;z-index:1!important}
+:root body:has(.appban:not([hidden])) #view{padding-bottom:0!important}
 /* calm pass: no flashing, fading or jumping */
 :root .screen-in>*{animation:none!important}
 :root img.fi,:root img.fi.on{opacity:1!important;transition:none!important}
